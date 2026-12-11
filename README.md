@@ -1,64 +1,64 @@
-# Tugas PBO - PERTEMUAN 13
+# Sistem Penjualan Minimarket (Java OOP + MySQL)
 
-Program Java berbasis konsol untuk mengelola data barang dan transaksi penjualan minimarket. Menerapkan konsep **Pemrograman Berorientasi Objek** (class, interface, implementasi/polimorfisme, enkapsulasi) dengan database **MySQL** melalui JDBC.
+Latihan pemrograman berfokus pada objek: **antarmuka**, **implementasi polimorfisme**, dan **koneksi JDBC ke MySQL**.
 
-- Nama             : IRFAN ROHMAN
-- NPM               : 202443501172
-- Mata Kuliah  : Pemrograman Berorientasi Objek (PBO)
+## Struktur Kelas
 
-## Struktur Proyek
-
-```
-Minimarket-java/
-├── src/
-│   ├── Barang.java
-│   ├── Transaksi.java
-│   ├── PenjualanReguler.java
-│   ├── PenjualanMember.java
-│   ├── KoneksiDB.java
-│   └── Main.java
-├── database/
-│   └── db_minimarket.sql
-└── README.md
-```
-
-## Fitur
-
-- Input data barang (stok awal) dan disimpan ke database.
-- Transaksi penjualan dengan dua jenis pembeli: reguler dan member (diskon 10%).
-- Paket bundling **Hemat Sehat (Aqua + Roti)**.
-- Stok barang berkurang otomatis setelah transaksi.
-- Struk transaksi dengan nomor otomatis (`TRS001`, `TRS002`, dst.) dan tanggal.
-- Transaksi disimpan dengan commit/rollback, jadi data tetap konsisten bila terjadi kegagalan.
-
-## Kebutuhan
-
-- JDK 8 atau lebih baru
-- MySQL / MariaDB (bisa lewat XAMPP atau Laragon)
-- [MySQL Connector/J](https://dev.mysql.com/downloads/connector/j/) (file `.jar`)
+| Kelas | Keterangan |
+|---|---|
+| `Transaksi` (antarmuka) | Kontrak `prosesTransaksi()` |
+| `Barang` | Data barang + `kurangiStok()` / `tambahStok()` |
+| `PenjualanReguler` | Implementasi transaksi tanpa diskon |
+| `PenjualanMember` | Implementasi transaksi dengan diskon member 10% |
+| `KoneksiDB` | `getConnection()` ke basis data `db_minimarket` |
+| `ItemTransaksi`, `TransaksiHelper` | Pendukung: keranjang, struk, simpan ke DB |
+| `Main` | Input barang, transaksi (member + paket bundling), cetak struk |
 
 ## Cara Menjalankan
 
-1. **Import database.** Jalankan file `database/db_minimarket.sql` melalui phpMyAdmin atau terminal:
+1. Impor `database/db_minimarket.sql` ke MySQL.
+2. Download [MySQL Connector/J](https://dev.mysql.com/downloads/connector/j/) dan taruh file `.jar` di folder `lib/`.
+3. Sesuaikan pengguna/kata sandi `src/KoneksiDB.java` bila perlu.
+4. Kompilasi & jalankan:
 
-   ```
-   mysql -u root -p < database/db_minimarket.sql
-   ```
+```bash
+javac -d out src/*.java
 
-2. **Cek konfigurasi koneksi** di `src/KoneksiDB.java`. Bawaannya `localhost:3306`, user `root`, password kosong. Sesuaikan jika berbeda.
+# Linux / macOS
+java -cp "out:lib/*" Main
 
-3. **Compile dan jalankan.** Letakkan `mysql-connector-j-x.x.x.jar` di folder `lib/` (atau di mana pun, lalu sesuaikan path-nya).
+# Windows
+java -cp "out;lib/*" Main
+```
 
-   Windows:
+> Jika MySQL belum aktif, program tetap berjalan (tanpa penyimpanan ke database).
 
-   ```
-   javac -cp "lib/mysql-connector-j-x.x.x.jar" -d out src/*.java
-   java -cp "out;lib/mysql-connector-j-x.x.x.jar" Main
-   ```
+## Contoh Output
 
-   Linux / macOS:
+```
+=== INPUT DATA BARANG ===
+ID Barang : BRG001
+Nama Barang : Aqua 600ml
+Harga : 3000
+Stok : 50
+Data barang berhasil disimpan!
+Tambah barang lagi? (Y/T): T
 
-   ```
-   javac -cp "lib/mysql-connector-j-x.x.x.jar" -d out src/*.java
-   java -cp "out:lib/mysql-connector-j-x.x.x.jar" Main
-   ```
+=== TRANSAKSI PENJUALAN ===
+Kode Member (kosongkan jika non-member): MBR001
+Pilih Paket Bundling? (Y/T): Y
+ID Barang yang dibeli : BRG001
+Jumlah : 5
+Tambah item lagi? (Y/T): T
+
+--- KERANJANG ---
+Aqua 600ml        5 x      3,000 =     15,000
+
+===== STRUK MINIMARKET =====
+Aqua 600ml        5 x 3,000 = 15,000
+----------------------------
+Jenis  : Member MBR001 (diskon 10%) + Bundling (diskon 5%)
+TOTAL  : Rp 12,825
+============================
+Transaksi tersimpan ke database.
+```
