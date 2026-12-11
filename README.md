@@ -62,10 +62,3 @@ Minimarket-java/
    javac -cp "lib/mysql-connector-j-x.x.x.jar" -d out src/*.java
    java -cp "out:lib/mysql-connector-j-x.x.x.jar" Main
    ```
-
-   Jika memakai IDE (NetBeans, IntelliJ IDEA, Eclipse, VS Code), tambahkan file `.jar` Connector/J ke library proyek, lalu jalankan `Main`.
-
-> Data barang `BRG002 (Roti Tawar)` sudah disertakan di `db_minimarket.sql` karena dibutuhkan paket bundling. Data `BRG001 (Aqua 600ml)` dimasukkan lewat menu input barang saat program dijalankan.
-
-```
-
