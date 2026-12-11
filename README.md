@@ -9,7 +9,7 @@ Program Java berbasis konsol untuk mengelola data barang dan transaksi penjualan
 ## Struktur Proyek
 
 ```
-Tugas-PBO-AL_FARABY/
+Minimarket-java/
 ├── src/
 │   ├── Barang.java
 │   ├── Transaksi.java
